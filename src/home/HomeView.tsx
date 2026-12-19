@@ -28,7 +28,7 @@ export function HomeView({ layout, notesById, onBuild }: Props) {
         >
           Sestavit homepage
         </button>
-        <Link to="/vse" className="mt-4 block font-medium text-teal-700 dark:text-teal-400">
+        <Link to="/vse" className="mt-2 block py-3 font-medium text-teal-700 dark:text-teal-400">
           Projít všechny poznámky
         </Link>
       </div>
@@ -47,9 +47,9 @@ export function HomeView({ layout, notesById, onBuild }: Props) {
               <li key={note.id}>
                 <Link
                   to={`/poznamka/${note.id}`}
-                  className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 active:bg-zinc-100 dark:active:bg-zinc-800"
+                  className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 hover:bg-zinc-50 active:bg-zinc-100 dark:hover:bg-zinc-800/60 dark:active:bg-zinc-800"
                 >
-                  <span className="font-medium">{note.title}</span>
+                  <span className="min-w-0 font-medium">{note.title}</span>
                   <ChevronRight className="size-5 shrink-0 text-zinc-400" aria-hidden />
                 </Link>
               </li>

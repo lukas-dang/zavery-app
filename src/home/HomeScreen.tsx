@@ -32,7 +32,7 @@ export function HomeScreen() {
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="mr-1 rounded-full bg-teal-700 px-4 py-2 text-sm font-semibold text-white active:bg-teal-800 dark:bg-teal-500 dark:text-zinc-950"
+              className="mr-1 h-10 rounded-full bg-teal-700 px-4 text-sm font-semibold text-white active:bg-teal-800 dark:bg-teal-500 dark:text-zinc-950"
             >
               Hotovo
             </button>

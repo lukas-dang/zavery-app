@@ -1,4 +1,5 @@
-import { useSearchParams } from 'react-router'
+import { useState } from 'react'
+import { useLocation, useNavigationType, useSearchParams } from 'react-router'
 import { useLibrary } from '../library/libraryContext'
 import { countNotes } from '../ui/format'
 import { SettingsLink, SyncButton } from '../ui/HeaderActions'
@@ -7,6 +8,7 @@ import { ScreenHeader } from '../ui/ScreenHeader'
 import { SearchField } from '../ui/SearchField'
 import { NoteListItem } from './NoteListItem'
 import { searchNotes, type SortOrder } from './search'
+import { tagChipClass } from './tagChip'
 
 const SORT_OPTIONS: { value: SortOrder; label: string }[] = [
   { value: 'nazev', label: 'Název' },
@@ -30,14 +32,24 @@ function filtersToParams({ query, tags, sort }: Filters): URLSearchParams {
 export function AllNotesScreen() {
   const { library } = useLibrary()
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const navigationType = useNavigationType()
+  const urlQuery = params.get('q') ?? ''
+  const [query, setQuery] = useState(urlQuery)
+  const [lastLocationKey, setLastLocationKey] = useState(location.key)
+  if (location.key !== lastLocationKey) {
+    setLastLocationKey(location.key)
+    if (navigationType !== 'REPLACE') setQuery(urlQuery)
+  }
   const filters: Filters = {
-    query: params.get('q') ?? '',
+    query,
     tags: params.getAll('tag'),
     sort: params.get('razeni') === 'nejnovejsi' ? 'nejnovejsi' : 'nazev',
   }
   const matches = library ? searchNotes(library.notes, filters.query, filters.tags, filters.sort) : []
 
   function changeFilters(change: Partial<Filters>) {
+    if (change.query !== undefined) setQuery(change.query)
     setParams(filtersToParams({ ...filters, ...change }), { replace: true })
   }
 
@@ -68,11 +80,7 @@ export function AllNotesScreen() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => toggleTag(tag)}
-                    className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${
-                      selected
-                        ? 'bg-teal-700 text-white dark:bg-teal-500 dark:text-zinc-950'
-                        : 'bg-white text-zinc-700 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:text-zinc-300 dark:ring-zinc-800'
-                    }`}
+                    className={tagChipClass(selected)}
                   >
                     {tag}
                   </button>
@@ -97,7 +105,7 @@ export function AllNotesScreen() {
                     type="button"
                     aria-pressed={filters.sort === value}
                     onClick={() => changeFilters({ sort: value })}
-                    className={`rounded-md px-2.5 py-1 ${
+                    className={`h-9 rounded-md px-3 ${
                       filters.sort === value ? 'bg-white font-medium shadow-sm dark:bg-zinc-700' : 'text-zinc-600 dark:text-zinc-400'
                     }`}
                   >

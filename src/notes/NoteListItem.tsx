@@ -11,9 +11,9 @@ type Props = {
 
 export function NoteListItem({ note, snippet }: Props) {
   return (
-    <Link to={`/poznamka/${note.id}`} className="block px-4 py-3 active:bg-zinc-100 dark:active:bg-zinc-800">
+    <Link to={`/poznamka/${note.id}`} className="block px-4 py-3 hover:bg-zinc-50 active:bg-zinc-100 dark:hover:bg-zinc-800/60 dark:active:bg-zinc-800">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="min-w-0 truncate font-medium">{note.title}</span>
+        <span className="line-clamp-2 min-w-0 font-medium">{note.title}</span>
         <time dateTime={note.updated} className="shrink-0 text-xs text-zinc-500">
           {formatDate(note.updated)}
         </time>

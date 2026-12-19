@@ -17,10 +17,10 @@ export function SearchField({ value, onChange, placeholder }: Props) {
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-zinc-400 [&::-webkit-search-cancel-button]:hidden"
+        className="min-w-0 flex-1 self-stretch bg-transparent text-base outline-none placeholder:text-zinc-400 [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
-        <button type="button" aria-label="Smazat hledání" onClick={() => onChange('')} className="-mr-1 grid size-8 place-items-center">
+        <button type="button" aria-label="Smazat hledání" onClick={() => onChange('')} className="-mr-3 grid size-11 shrink-0 place-items-center">
           <X className="size-5 text-zinc-400" />
         </button>
       )}

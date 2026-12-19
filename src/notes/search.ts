@@ -30,6 +30,12 @@ function byOrder(sort: SortOrder) {
       : collator.compare(a.title, b.title)
 }
 
+function startOfNextWord(text: string, index: number, limit: number): number {
+  if (index === 0 || text[index - 1] === ' ') return index
+  const space = text.indexOf(' ', index)
+  return space >= 0 && space < limit ? space + 1 : index
+}
+
 function snippetOf(body: string, token: string): Snippet | undefined {
   const plain = body.replace(MARKDOWN_SYMBOLS, ' ').replace(/\s+/g, ' ').trim()
   let normalized = ''
@@ -44,7 +50,7 @@ function snippetOf(body: string, token: string): Snippet | undefined {
   if (at < 0) return undefined
   const start = plainIndex[at]
   const end = plainIndex[at + token.length - 1] + 1
-  const from = Math.max(0, start - SNIPPET_BEFORE)
+  const from = startOfNextWord(plain, Math.max(0, start - SNIPPET_BEFORE), start)
   const to = Math.min(plain.length, end + SNIPPET_AFTER)
   return {
     before: `${from > 0 ? '…' : ''}${plain.slice(from, start)}`,

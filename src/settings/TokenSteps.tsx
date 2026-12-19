@@ -16,10 +16,10 @@ export function TokenSteps() {
           href={TOKEN_FORM_URL}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-teal-700 underline dark:text-teal-400"
+          className="font-medium text-teal-700 underline dark:text-teal-400"
         >
           Otevři předvyplněný formulář na GitHubu
-          <ExternalLink className="size-4" aria-hidden />
+          <ExternalLink className="ml-1 inline size-4 align-[-0.125em]" aria-hidden />
         </a>
         . Název, platnost na rok a právo jen číst obsah jsou nastavené.
       </li>

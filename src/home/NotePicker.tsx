@@ -51,7 +51,7 @@ export function NotePicker({ section, layout, notes, changeLayout, onClose }: Pr
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-teal-700 px-4 py-2 text-sm font-semibold text-white active:bg-teal-800 dark:bg-teal-500 dark:text-zinc-950"
+            className="h-10 rounded-full bg-teal-700 px-4 text-sm font-semibold text-white active:bg-teal-800 dark:bg-teal-500 dark:text-zinc-950"
           >
             Hotovo
           </button>
@@ -71,7 +71,7 @@ export function NotePicker({ section, layout, notes, changeLayout, onClose }: Pr
                 type="button"
                 aria-pressed={checked}
                 onClick={() => toggle(note.id)}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left active:bg-zinc-100 dark:active:bg-zinc-900"
+                className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left hover:bg-zinc-100/60 active:bg-zinc-100 dark:hover:bg-zinc-900/60 dark:active:bg-zinc-900"
               >
                 <span
                   className={`grid size-6 shrink-0 place-items-center rounded-md border-2 ${
@@ -83,7 +83,7 @@ export function NotePicker({ section, layout, notes, changeLayout, onClose }: Pr
                   {checked && <Check className="size-4" aria-hidden />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-medium">{note.title}</span>
+                  <span className="line-clamp-2 font-medium">{note.title}</span>
                   {placedIn && !checked && (
                     <span className="block truncate text-xs text-zinc-500">
                       Teď v sekci „{placedIn.title}“, klepnutím ji přesuneš sem

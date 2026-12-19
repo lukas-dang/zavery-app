@@ -5,7 +5,7 @@ import { SyncButton } from '../ui/HeaderActions'
 import { NoData } from '../ui/NoData'
 import { ScreenHeader } from '../ui/ScreenHeader'
 import { NoteBody } from './NoteBody'
-import { TagLabel } from './TagLabel'
+import { tagChipClass } from './tagChip'
 
 export function NoteScreen() {
   const { noteId } = useParams()
@@ -28,10 +28,10 @@ export function NoteScreen() {
         {note && (
           <article>
             <h1 className="text-2xl font-bold leading-tight">{note.title}</h1>
-            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500">
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-zinc-500">
               {note.tags.map((tag) => (
-                <Link key={tag} to={`/vse?tag=${encodeURIComponent(tag)}`}>
-                  <TagLabel tag={tag} />
+                <Link key={tag} to={`/vse?tag=${encodeURIComponent(tag)}`} className={tagChipClass(false)}>
+                  {tag}
                 </Link>
               ))}
               <span>upraveno {formatDate(note.updated)}</span>

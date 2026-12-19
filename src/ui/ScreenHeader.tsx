@@ -40,7 +40,7 @@ export function ScreenHeader({ title, back = false, actions, children }: Props) 
           to="/nastaveni"
           className="block bg-amber-100 px-4 py-2 text-center text-sm text-amber-900 dark:bg-amber-500/20 dark:text-amber-200"
         >
-          GitHub odmítl token, poznámky se neaktualizují. Otevřít nastavení
+          GitHub odmítl token, poznámky se neaktualizují. <span className="font-medium underline">Otevřít nastavení</span>
         </Link>
       )}
       {problem === 'offline' && (

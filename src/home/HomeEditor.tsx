@@ -251,7 +251,7 @@ function EditableSection({ section, notesById, isNew, onRename, onRemove, onRemo
           onChange={(event) => onRename(event.target.value)}
           aria-label="Název sekce"
           placeholder="Název sekce"
-          className="min-w-0 flex-1 rounded-lg bg-transparent px-2 py-2 font-semibold outline-none focus:bg-zinc-100 dark:focus:bg-zinc-800"
+          className="min-w-0 flex-1 rounded-lg bg-transparent px-2 py-2 font-semibold text-ellipsis outline-none focus:bg-zinc-100 dark:focus:bg-zinc-800"
         />
         <IconButton label={`Smazat sekci ${section.title}`} onClick={onRemove}>
           <Trash />
@@ -278,7 +278,7 @@ function EditableSection({ section, notesById, isNew, onRename, onRemove, onRemo
       <button
         type="button"
         onClick={onAddNotes}
-        className="flex w-full items-center gap-2 border-t border-zinc-200 px-4 py-3 font-medium text-teal-700 active:bg-zinc-100 dark:border-zinc-800 dark:text-teal-400 dark:active:bg-zinc-800"
+        className="flex w-full items-center gap-6 border-t border-zinc-200 px-4 py-3 font-medium text-teal-700 active:bg-zinc-100 dark:border-zinc-800 dark:text-teal-400 dark:active:bg-zinc-800"
       >
         <Plus className="size-5" aria-hidden />
         Přidat poznámky
@@ -305,7 +305,7 @@ function EditableNote({ noteId, sectionId, title, onRemove }: EditableNoteProps)
       className={`flex items-center gap-1 rounded-xl bg-white dark:bg-zinc-900 ${sortable.isDragging ? 'opacity-40' : ''}`}
     >
       <DragHandle label={`Přesunout ${name}`} attributes={sortable.attributes} listeners={sortable.listeners} />
-      <span className={`min-w-0 flex-1 truncate ${title ? '' : 'italic text-zinc-500'}`}>{name}</span>
+      <span className={`min-w-0 flex-1 truncate px-2 ${title ? '' : 'italic text-zinc-500'}`}>{name}</span>
       <IconButton label={`Odebrat ${name} z homepage`} onClick={onRemove}>
         <X />
       </IconButton>
