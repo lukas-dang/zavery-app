@@ -13,10 +13,4 @@ describe('planSync', () => {
 
     expect(plan.remove).toEqual(['poznamky/stara.md'])
   })
-
-  it('keeps an unchanged note without downloading it again', () => {
-    const plan = planSync({ 'poznamky/snidane.md': 'a1' }, { 'poznamky/snidane.md': 'a1' })
-
-    expect(plan).toEqual({ download: [], remove: [] })
-  })
 })

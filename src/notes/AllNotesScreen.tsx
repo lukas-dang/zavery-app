@@ -35,6 +35,7 @@ export function AllNotesScreen() {
   const location = useLocation()
   const navigationType = useNavigationType()
   const urlQuery = params.get('q') ?? ''
+  // Pole má vlastní stav, protože react-router mění URL v transition a řízené pole by mezitím vrátilo starou hodnotu.
   const [query, setQuery] = useState(urlQuery)
   const [lastLocationKey, setLastLocationKey] = useState(location.key)
   if (location.key !== lastLocationKey) {
